@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+  SPDX-FileCopyrightText: 2026 MinPin
+  SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+	<id>minpinarchive</id>
+	<name>MinPin Archive</name>
+	<summary>Turns Nextcloud Mail into a read-only front end for a managed mail archive</summary>
+	<description>Provisions one managed IMAP account per user through a private broker API, keeps its password out of Mail's own table, and limits Mail to reading, stars and tags. While it is enabled, nobody on the server, administrators included, can use Mail for anything else.</description>
+	<version>1.0.3</version>
+	<licence>agpl</licence>
+	<author>MinPin</author>
+	<namespace>MinpinArchive</namespace>
+	<category>integration</category>
+	<!-- THE ONE PLACE for the public source URL. The "Source code" link shown to every Mail user
+	     (AGPL section 13) is read from here. If you run a modified copy, point it at your source. -->
+	<repository>https://github.com/minpinme/nextcloud-minpinarchive</repository>
+	<dependencies>
+		<nextcloud min-version="35" max-version="35"/>
+	</dependencies>
+</info>

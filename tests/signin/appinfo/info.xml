@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+  SPDX-FileCopyrightText: 2026 MinPin
+  SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<info>
+	<id>mpasignin</id>
+	<name>Test sign-in</name>
+	<summary>Stands in for an OpenID Connect app: the user erin exists only while this app is on</summary>
+	<description>Test only.</description>
+	<version>1.0.0</version>
+	<licence>agpl</licence>
+	<author>MinPin</author>
+	<namespace>MpaSignin</namespace>
+	<category>integration</category>
+	<dependencies>
+		<nextcloud min-version="35" max-version="35"/>
+	</dependencies>
+</info>

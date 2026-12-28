@@ -1,0 +1,29 @@
+/* SPDX-FileCopyrightText: 2026 MinPin
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ * Clarity only: the server and Dovecot refuse these actions whether or not they are visible.
+ * Keyed on icon classes, so it does not depend on the user's language. */
+
+/* Action menus: show only listed actions, so an action Mail adds later stays hidden. */
+li.action:not(:has(.star-icon, .star-outline-icon, .label-variant-icon, .label-variant-outline-icon,
+	.email-outline-icon, .email-open-outline-icon, .tag-outline-icon, .close-thick-icon,
+	.dots-horizontal-icon, .chevron-left-icon, .information-outline-icon, .printer-outline-icon,
+	.tray-arrow-down-icon, .content-copy-icon)) { display: none !important; }
+
+/* Buttons outside menus */
+button:has(.trash-can-outline-icon, .archive-arrow-down-outline-icon, .alert-octagon-outline-icon,
+	.reply-outline-icon, .reply-all-outline-icon, .share-outline-icon, .alarm-icon, .email-fast-outline-icon),
+.header > button:has(.plus-icon), .header [class*=button]:has(> * .plus-icon),
+.no-message-selected__action,
+.envelope__header__unsubscribe,
+.floating-composer,
+.attachment-save-to-cloud,
+.attachment-button:has(.cloud-download-icon, .cloud-download-outline-icon),
+/* account and folder menus, Mail settings, Priority inbox, Outbox */
+.navigation-account-header .action-item,
+#app-navigation-vue .app-navigation-entry .app-navigation-entry__utils .action-item,
+.mail-settings__button,
+#app-navigation-vue li:has(> .app-navigation-entry a[href$='/box/priority']),
+#app-navigation-vue li:has(> .app-navigation-entry a[href$='/outbox']) { display: none !important; }
+
+.minpinarchive-source { display: block; padding: 8px 16px; font-size: 13px; color: var(--color-text-maxcontrast); }
+.minpinarchive-source:hover, .minpinarchive-source:focus-visible { text-decoration: underline; }
