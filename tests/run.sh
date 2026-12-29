@@ -68,7 +68,8 @@ until_ok() {
 	done
 }
 
-run() { podman run --pull="$PULL" -d --name "$PREFIX$1" --network "${PREFIX}net" "${@:2}" >/dev/null; }
+# Logs go to a file: journald drops lines above its rate limit, and some checks count on every line.
+run() { podman run --log-driver=k8s-file --pull="$PULL" -d --name "$PREFIX$1" --network "${PREFIX}net" "${@:2}" >/dev/null; }
 occ() { podman exec -u www-data "${PREFIX}nc" php occ "$@"; }
 port() { podman port "${PREFIX}$1" "$2/tcp" | head -1 | sed 's/.*://'; }
 

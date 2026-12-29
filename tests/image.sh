@@ -88,7 +88,9 @@ LIST='cd "$1" && { find minpinarchive mail ! -type f -exec stat -c "%F %n" {} + 
 sh -c "$LIST" sh "$TMP/src" > "$TMP/want"
 
 # As a cluster would run it: UID 33, read-only root, no capabilities, no network.
-HARD=(--pull=never --network=none --user=33:33 --read-only --read-only-tmpfs=false --cap-drop=all --security-opt=no-new-privileges)
+# Logs go to a file: the listings below are tens of thousands of lines, and journald, the default on some systems,
+# drops lines above its rate limit, also the one that hold() waits for.
+HARD=(--log-driver=k8s-file --pull=never --network=none --user=33:33 --read-only --read-only-tmpfs=false --cap-drop=all --security-opt=no-new-privileges)
 install() { podman run --rm --name "$PREFIX${2:-run}" "${HARD[@]}" -v "$PREFIX$1:/custom_apps" "$IMAGE"; }
 in_volume() { podman run --rm --name "${PREFIX}run" "${HARD[@]}" -v "$PREFIX$1:/custom_apps" --entrypoint sh "$IMAGE" -ec "$2" sh "${@:3}"; }
 matches() { in_volume "$1" "$LIST" /custom_apps > "$TMP/got" && diff "$TMP/want" "$TMP/got"; }
